@@ -1,0 +1,27 @@
+# Godot 4+ specific ignores
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+
+# Exported builds
+export/
+builds/
+
+# Mono-specific ignores (si usas C#)
+.mono/
+data_*/
+mono_crash.*.json
+
+# System/editor files
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini

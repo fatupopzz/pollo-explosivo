@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://clk3dmbalrfmf"]
+
+[ext_resource type="FontFile" uid="uid://us801iru7elc" path="res://assets/Strawberry Muffins Demo.ttf" id="1_xgdp2"]
+
+[resource]
+default_font = ExtResource("1_xgdp2")

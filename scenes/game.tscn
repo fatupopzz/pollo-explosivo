@@ -1,0 +1,100 @@
+[gd_scene load_steps=11 format=3 uid="uid://dba3e0imb5ja3"]
+
+[ext_resource type="Script" uid="uid://d3aljuvyr8bof" path="res://scripts/game.gd" id="1_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://d0w74ijytiaqe" path="res://assets/fondo.png" id="2_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://lhghrsu26ijn" path="res://assets/pollo_abierto.png" id="2_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://cukrr3acokhif" path="res://assets/explosion.png" id="3_u5sy4"]
+[ext_resource type="AudioStream" uid="uid://o35sa0dqtnjr" path="res://sounds/explosion.mp3" id="4_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://b5um7kkvhg5fh" path="res://assets/pollo_cerrado.png" id="4_p57ef"]
+[ext_resource type="AudioStream" uid="uid://8qcxjygit1bw" path="res://sounds/musica_fondo.mp3" id="5_iywne"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u5sy4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_u5sy4")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lnu2h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_p57ef")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.6
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yqjtg"]
+radius = 373.16272
+height = 1068.952
+
+[sub_resource type="SystemFont" id="SystemFont_yqjtg"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_yqjtg")
+
+[node name="fondo" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("2_lbhrr")
+
+[node name="Pollo" type="AnimatedSprite2D" parent="."]
+position = Vector2(670, 338)
+scale = Vector2(0.3249251, 0.33771396)
+sprite_frames = SubResource("SpriteFrames_u5sy4")
+animation = &"explosion"
+
+[node name="Area2D" type="Area2D" parent="Pollo"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pollo/Area2D"]
+position = Vector2(-25.390259, -60.70227)
+shape = SubResource("CapsuleShape2D_yqjtg")
+
+[node name="UI" type="Node2D" parent="."]
+
+[node name="ClicksLabel" type="Label" parent="UI"]
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 166.0
+offset_bottom = 137.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Clicks: 0
+"
+
+[node name="HighScoreLabel" type="Label" parent="UI"]
+offset_left = 50.0
+offset_top = 100.0
+offset_right = 151.0
+offset_bottom = 123.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_yqjtg")
+theme_override_font_sizes/font_size = 30
+text = "High Score: 0"
+
+[node name="MensajeLabel" type="Label" parent="UI"]
+visible = false
+offset_left = 640.0
+offset_top = 360.0
+offset_right = 680.0
+offset_bottom = 408.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+
+[node name="SonidoExplosion" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_lbhrr")
+autoplay = true
+
+[node name="MusicaFondo" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_iywne")
+volume_db = -10.95
+
+[node name="SonidoClick" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="input_event" from="Pollo/Area2D" to="." method="_on_pollo_input_event"]
